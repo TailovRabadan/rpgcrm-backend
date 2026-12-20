@@ -2,7 +2,7 @@ package com.rpgcrm.backend.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
-import org.springframework.jmx.export.annotation.ManagedAttribute;
+
 
 import java.time.Instant;
 import java.util.HashSet;

@@ -2,7 +2,7 @@ package com.rpgcrm.backend.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
-import org.hibernate.tool.schema.internal.ColumnDefinitions;
+
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -49,6 +49,10 @@ public class TreasuryRequest {
 
     @Column(name = "real_budget_estimate", precision = 12, scale = 2)
     private BigDecimal realBudgetEstimate;
+
+    @Column(nullable = false, length = 20)
+    @Builder.Default
+    private String status = "PENDING";
 
     @Column(name = "reviewer_comment", columnDefinition = "TEXT")
     private String reviewerComment;

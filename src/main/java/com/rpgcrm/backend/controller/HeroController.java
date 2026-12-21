@@ -23,7 +23,7 @@ public class HeroController {
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
-    @PostMapping("/guild/{guildId}/leaderboard")
+    @GetMapping("/guild/{guildId}/leaderboard")
     public ResponseEntity<List<HeroResponse>> getGuildLeaderboard(@PathVariable Long guildId){
         return ResponseEntity.ok(heroService.getGuildLeaderboard(guildId));
     }

@@ -1,0 +1,47 @@
+### GET request to example server
+GET https://examples.http-client.intellij.net/get
+    ?generated-in=IntelliJ IDEA
+
+### 1. Create organization (company)
+POST http://localhost:8080/api/v1/organizations
+Content-Type: application/json
+
+{
+  "name": "Comrade Rein Technologies (CRT)"
+}
+
+### 2. Create guild (branch)
+POST http://localhost:8080/api/v1/guilds
+Content-Type: application/json
+
+{
+  "organizationId": 1,
+  "name": "RpgCrm First Recon Division",
+  "city": "Istanbul"
+}
+
+### 3. Create development department
+POST http://localhost:8080/api/v1/departments
+Content-Type: application/json
+
+{
+  "guildId": 1,
+  "name": "Backend & Core",
+  "departmentType": "DEV"
+}
+
+### 4. Create hero (employee) knight
+POST http://localhost:8080/api/v1/heroes/register
+Content-Type: application/json
+
+{
+  "guildId": 1,
+  "departmentId": 1,
+  "characterClassCode": "WARRIOR",
+  "username": "comrade_rein",
+  "email": "rein@crt.io",
+  "password": "veryhardpassword123"
+}
+
+### 5. Checking leaderboard of branch
+GET http://localhost:8080/api/v1/heroes/guild/1/leaderboard

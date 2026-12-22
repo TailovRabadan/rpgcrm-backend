@@ -43,5 +43,42 @@ Content-Type: application/json
   "password": "veryhardpassword123"
 }
 
-### 5. Checking leaderboard of branch
+### 5. Check leaderboard of branch
+GET http://localhost:8080/api/v1/heroes/guild/1/leaderboard
+
+### 6. Check raid boss create (100hp with reward of 500 gold)
+POST http://localhost:8080/api/v1/bosses
+Content-Type: application/json
+
+{
+  "organizationId": 1,
+  "guildId": 1,
+  "departmentId": 1,
+  "name": "Calculus Finals",
+  "description": "Defeat Calculus final boss on exam",
+  "maxHp": 100,
+  "rewardGold": 500
+}
+
+### 7. Create quest 100damage (to finish sprint)
+POST http://localhost:8080/api/v1/quests
+Content-Type: application/json
+
+{
+  "departmentId": 1,
+  "bossId": 1,
+  "title": "Prepare for Calculus in one night (impossible)",
+  "description": "just give up bro",
+  "difficulty": "EPIC",
+  "xpReward": 250,
+  "baseDamage": 100
+}
+
+### 8. Hero comrade_rein (id = 1) accept quest
+PATCH http://localhost:8080/api/v1/quests/1/assign?heroId=1
+
+### 9. Finish task - Deal damage, finish sprint
+PATCH http://localhost:8080/api/v1/quests/1/complete
+
+### 10. Check table of leaderboard
 GET http://localhost:8080/api/v1/heroes/guild/1/leaderboard

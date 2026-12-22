@@ -60,7 +60,7 @@ public class BossService {
     }
 
     @Transactional(readOnly = true)
-    public List<BossResponse> getActivaeGuildBosses(Long guildId){
+    public List<BossResponse> getActiveGuildBosses(Long guildId){
         return bossRepository.findAllByGuildIdAndStatus(guildId, "ACTIVE").stream()
                 .map(BossResponse::fromEntity)
                 .toList();

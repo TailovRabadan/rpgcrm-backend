@@ -1,4 +1,6 @@
 spring:
+  config:
+    import: optional:file:.env[.properties]
   application:
     name: rpgcrm
   threads:
@@ -13,3 +15,6 @@ spring:
         format_sql: true
   flyway:
     enabled: true
+jwt:
+  secret: ${JWT_SECRET}
+  expiration-ms: ${JWT_EXPIRATION_MS:864000000}

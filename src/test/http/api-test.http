@@ -43,12 +43,27 @@ Content-Type: application/json
   "password": "veryhardpassword123"
 }
 
+### 4.5 Login char auto save JWT token
+POST http://localhost:8080/api/v1/auth/login
+Content-Type: application/json
+
+{
+    "username": "comrade_rein",
+    "password": "veryhardpassword123"
+}
+> {%
+    const body = typeof response.body == "string" ? JSON.parse(response.body) : response.body;
+    client.global.set("auth_token", response.body.token)
+ %}
+
 ### 5. Check leaderboard of branch
 GET http://localhost:8080/api/v1/heroes/guild/1/leaderboard
+Authorization: Bearer {{auth_token}}
 
-### 6. Check raid boss create (100hp with reward of 500 gold)
+### 6. Create raid boss (100hp with reward of 500 gold)
 POST http://localhost:8080/api/v1/bosses
 Content-Type: application/json
+Authorization: Bearer {{auth_token}}
 
 {
   "organizationId": 1,
@@ -63,10 +78,11 @@ Content-Type: application/json
 ### 7. Create quest 100damage (to finish sprint)
 POST http://localhost:8080/api/v1/quests
 Content-Type: application/json
+Authorization: Bearer {{auth_token}}
 
 {
   "departmentId": 1,
-  "bossId": 4,
+  "bossId": 1,
   "title": "Prepare for Calculus in one night (impossible)",
   "description": "just give up bro",
   "difficulty": "EPIC",
@@ -75,17 +91,21 @@ Content-Type: application/json
 }
 
 ### 8. Hero comrade_rein (id = 1) accept quest
-PATCH http://localhost:8080/api/v1/quests/7/assign?heroId=1
+PATCH http://localhost:8080/api/v1/quests/1/assign?heroId=1
+Authorization: Bearer {{auth_token}}
 
 ### 9. Finish task - Deal damage, finish sprint
-PATCH http://localhost:8080/api/v1/quests/7/complete
+PATCH http://localhost:8080/api/v1/quests/1/complete
+Authorization: Bearer {{auth_token}}
 
 ### 10. Check table of leaderboard
 GET http://localhost:8080/api/v1/heroes/guild/1/leaderboard
+Authorization: Bearer {{auth_token}}
 
 ### 11. Hero comrade_rein sending an request for new coffee machine for 50000 gold
 POST http://localhost:8080/api/v1/treasury-requests
 Content-Type: application/json
+Authorization: Bearer {{auth_token}}
 
 {
   "guildId" : 1,
@@ -98,6 +118,7 @@ Content-Type: application/json
 ### 12. Lead accepts request (it should withdraw money from guild gold)
 PATCH http://localhost:8080/api/v1/treasury-requests/1/review
 Content-Type: application/json
+Authorization: Bearer {{auth_token}}
 
 {
   "reviewerHeroId": 1,
@@ -107,3 +128,6 @@ Content-Type: application/json
 
 ### 13. Check history of guild requests
 GET http://localhost:8080/api/v1/treasury-requests/guild/1
+Authorization: Bearer {{auth_token}}
+
+### 14. f

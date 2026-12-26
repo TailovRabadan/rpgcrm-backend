@@ -1,13 +1,17 @@
 package com.rpgcrm.backend.service;
 
+import com.rpgcrm.backend.dto.AuthResponse;
 import com.rpgcrm.backend.dto.HeroResponse;
+import com.rpgcrm.backend.dto.LoginRequest;
 import com.rpgcrm.backend.dto.RegisterHeroRequest;
 import com.rpgcrm.backend.entity.*;
 import com.rpgcrm.backend.repository.*;
-import jakarta.validation.constraints.Null;
+import com.rpgcrm.backend.security.JwtService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
 import java.util.List;
 import java.util.Set;
 
@@ -20,6 +24,8 @@ public class HeroService {
     private final DepartmentRepository departmentRepository;
     private final CharacterClassesRepository characterClassesRepository;
     private final RoleRepository roleRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
 
     @Transactional
     public HeroResponse registerHero(RegisterHeroRequest request) {
@@ -51,7 +57,7 @@ public class HeroService {
                 .characterClass(characterClass)
                 .username(request.username())
                 .email(request.email())
-                .passwordHash(request.password()) // Later change on BCryptPasswordEncoder on Spring Security connecting step
+                .passwordHash(passwordEncoder.encode(request.password()))
                 .roles(Set.of(memberRole))
                 .build();
         Hero savedHero = heroRepository.save(hero);
@@ -64,5 +70,19 @@ public class HeroService {
         return heroRepository.findAllByGuildIdOrderByCurrentLevelDesc(guildId).stream()
                 .map(HeroResponse::fromEntity)
                 .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public AuthResponse login(LoginRequest request) {
+        Hero hero = heroRepository.findByUsername(request.username())
+                .orElseThrow(() -> new IllegalArgumentException("Incorrect username or password"));
+
+        if (!passwordEncoder.matches(request.password(), hero.getPasswordHash()))
+        {
+            throw new IllegalArgumentException(("Invalid username or password"));
+        }
+
+        String token = jwtService.generateToken(hero);
+        return new AuthResponse(token, "Bearer", HeroResponse.fromEntity(hero));
     }
 }

@@ -1,7 +1,7 @@
 # ⚔️ RPG-CRM — Backend Service
 
 > **Part of the RPG-CRM Full-Stack Ecosystem**  
-> 🔗 [**Frontend Repository**]([url](https://github.com/TailovRabadan/rpgcrm-frontend/blob/master/README.md)https://github.com/TailovRabadan/rpgcrm-frontend/blob/master/README.md)
+> 🔗 **[Frontend Repository](https://github.com/TailovRabadan/rpgcrm-frontend/tree/master)**
 
 Gamified task & sprint management platform built with **Java** and **Spring Boot 4**. Completing sprint tasks deals real damage to Raid Bosses, awards XP to heroes, and fills the Guild Treasury for team rewards.
 
